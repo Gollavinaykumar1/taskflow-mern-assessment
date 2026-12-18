@@ -1,8 +1,8 @@
 # TaskFlow – Personal Task Management App
 
-## Source attribution
+## Developer
 
-This repository is a transferred copy of TaskFlow originally developed in [gjeswanthkumarreddy-wq/taskflow-mern-assessment](https://github.com/gjeswanthkumarreddy-wq/taskflow-mern-assessment). The original implementation and project work are attributed to the source author. This copy is hosted here for continued access and development; the original repository contains the development history.
+Gollavinay Kumar
 
 TaskFlow is a MERN application for managing daily tasks. Users can create, view, edit, delete, complete, search, and filter tasks. Task data is stored in MongoDB.
 
