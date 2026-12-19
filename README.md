@@ -42,6 +42,7 @@ server/
   models/Task.js
   routes/taskRoutes.js
   tests/taskModel.test.js
+  tests/taskApi.integration.test.js
   server.js
 ```
 
@@ -58,7 +59,7 @@ server/
 Clone the public repository or open the existing project folder in VS Code:
 
 ```bash
-git clone https://github.com/gjeswanthkumarreddy-wq/taskflow-mern-assessment.git
+git clone https://github.com/Gollavinaykumar1/taskflow-mern-assessment.git
 cd taskflow-mern-assessment
 ```
 
@@ -144,7 +145,7 @@ Task fields: `title` (required string), `description` (optional string), and `co
 
 ## Tests and automated checks
 
-Backend model validation tests:
+Backend model validation and API integration tests:
 
 ```bash
 cd server
@@ -160,7 +161,7 @@ npm run build
 
 The GitHub Actions workflow in `.github/workflows/ci.yml` runs the backend test command and frontend production build on pushes and pull requests to `main`. Check the **Actions** tab for the latest run result.
 
-The current automated backend test file covers Task model validation and defaults. Separate automated API integration tests and browser end-to-end tests (for example, Playwright or Cypress) are not currently included.
+The automated backend suite covers Task model validation and defaults, plus API integration tests for the health endpoint, task listing, task creation, validation errors, task updates, completion status, deletion, invalid IDs, and not-found responses. Browser end-to-end tests (for example, Playwright or Cypress) are not currently included. API integration tests use an in-memory MongoDB instance, so they do not require a separately running MongoDB service.
 
 The application workflows have also been manually exercised: create, edit, delete, mark complete, search, and filter. For a fresh setup, verify the health endpoint, repeat the task workflows, and refresh the page to confirm that saved data remains available.
 
@@ -199,12 +200,12 @@ The Frigga Cloud assessment required use of the Code0 VS Code extension and docu
 
 - **Prompt/task:** Asked Code0 to inspect the testing setup and recommend coverage for model validation, CRUD APIs, React workflows, search/filter behavior, and database failures.
 - **How Code0 helped:** Recommended prioritizing model validation, CRUD API integration tests, and React create/edit/delete/complete workflows; it also suggested component-level search/filter tests and optional Playwright or Cypress browser tests.
-- **Independent verification:** Checked the repository's existing `server/tests/taskModel.test.js`, backend test script, and GitHub Actions workflow. The current automated suite includes model tests; separate API integration and browser end-to-end suites are not present.
-- **Outcome:** Clarified the difference between existing automated checks and additional tests that could be added later.
+- **Independent verification:** Checked the model tests, API routes, controllers, and GitHub Actions workflow, then added API integration tests using an in-memory MongoDB database.
+- **Outcome:** The backend suite now checks model validation and the main API workflows. Browser end-to-end tests remain a future enhancement.
 
 ## Current limitations
 
 - Authentication and multi-user accounts are outside the scope of this small assessment app; tasks are not associated with individual users.
-- Automated backend API integration tests and browser end-to-end tests are not currently included.
+- Browser end-to-end tests are not currently included. The backend API is covered by automated integration tests.
 - A dashboard screenshot is included in the Screenshots / demo section. A separate hosted demonstration link is not currently included.
 - Code0 review activities above document analysis and recommendations; they do not claim that suggested code changes were implemented.
