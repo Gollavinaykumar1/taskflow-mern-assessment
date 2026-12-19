@@ -6,6 +6,12 @@ Gollavinay Kumar
 
 TaskFlow is a MERN application for managing daily tasks. Users can create, view, edit, delete, complete, search, and filter tasks. Task data is stored in MongoDB.
 
+## Problem and core user workflow
+
+Keeping track of personal to-dos across notes or messages can make it difficult to see what is pending and what has been completed. TaskFlow provides one simple dashboard for organizing that work.
+
+A user can add a task with a title and optional description, review the task list, search by title or description, filter by status, edit task details, mark a task complete or pending, and delete a task. The dashboard summarizes total, pending, and completed tasks.
+
 ## Features
 
 - Create tasks with a required title and optional description
