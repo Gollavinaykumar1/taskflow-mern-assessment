@@ -17,7 +17,7 @@ jobs:
       - name: Install backend dependencies
         working-directory: server
         run: npm install
-      - name: Run backend model tests
+      - name: Run backend model and API integration tests
         working-directory: server
         run: npm test
 
