@@ -88,3 +88,13 @@ Manual workflow checks should cover creating, editing, completing, searching, fi
 ## 9. AI tool and Code0 disclosure
 
 This file does not claim that Code0 was used. The repository's current evidence does not contain a verifiable Code0 session record. If Code0 is used later, add a separate activity record with the real prompt, actual response, resulting code diff, and independent verification result. Do not convert suggested tasks or this technical documentation into claims of completed Code0 activity.
+
+## 10. Additional API validation improvement
+
+The task update controller now uses an explicit allowlist for the supported update fields: `title`, `description`, and `completed`. Requests containing unsupported fields are rejected with HTTP 400 instead of silently ignoring those fields.
+
+Integration tests were added for unsupported update properties, ensuring rejected updates do not change stored data, non-boolean completion values, and empty update payloads.
+
+**Verification status:** The implementation and tests have been committed to this branch. The test suite has not been executed in this environment, so no passing test result is claimed. Run `cd server && npm test` and record the actual output before submission.
+
+**AI attribution:** This improvement was prepared with ChatGPT assistance from repository inspection. It is not evidence of a Code0 extension session and must not be labelled as Code0-generated work.
