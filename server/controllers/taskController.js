@@ -35,8 +35,21 @@ export const updateTask = async (req, res, next) => {
       return res.status(400).json({ success: false, message: "Invalid task ID." });
     }
 
+    const allowedFields = new Set(["title", "description", "completed"]);
+    const requestBody = req.body && typeof req.body === "object" && !Array.isArray(req.body)
+      ? req.body
+      : {};
+    const unsupportedFields = Object.keys(requestBody).filter((field) => !allowedFields.has(field));
+
+    if (unsupportedFields.length) {
+      return res.status(400).json({
+        success: false,
+        message: `Unsupported update field(s): ${unsupportedFields.join(", ")}.`
+      });
+    }
+
     const updates = {};
-    const { title, description, completed } = req.body;
+    const { title, description, completed } = requestBody;
 
     if (title !== undefined) {
       if (typeof title !== "string" || !title.trim()) {

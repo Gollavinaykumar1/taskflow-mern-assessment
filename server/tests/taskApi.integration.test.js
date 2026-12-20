@@ -55,6 +55,17 @@ test("POST /api/tasks validates the title and creates a task", async () => {
   assert.equal(response.body.data.completed, false);
 });
 
+test("malformed JSON returns a client error instead of an internal server error", async () => {
+  const response = await request(app)
+    .post("/api/tasks")
+    .set("Content-Type", "application/json")
+    .send('{"title":');
+
+  assert.equal(response.status, 400);
+  assert.equal(response.body.success, false);
+  assert.equal(response.body.message, "Invalid JSON in request body.");
+});
+
 test("PUT /api/tasks/:id updates task fields and completion status", async () => {
   const created = await request(app)
     .post("/api/tasks")
@@ -69,6 +80,39 @@ test("PUT /api/tasks/:id updates task fields and completion status", async () =>
   assert.equal(response.body.data.completed, true);
 });
 
+test("PUT /api/tasks/:id rejects unsupported fields instead of silently ignoring them", async () => {
+  const created = await request(app)
+    .post("/api/tasks")
+    .send({ title: "Keep supported fields only" });
+
+  const response = await request(app)
+    .put(`/api/tasks/${created.body.data._id}`)
+    .send({ title: "Changed title", isAdmin: true });
+
+  assert.equal(response.status, 400);
+  assert.equal(response.body.success, false);
+  assert.match(response.body.message, /Unsupported update field/);
+
+  const unchanged = await request(app).get("/api/tasks");
+  assert.equal(unchanged.body.data[0].title, "Keep supported fields only");
+});
+
+test("PUT /api/tasks/:id rejects invalid field types and empty updates", async () => {
+  const created = await request(app)
+    .post("/api/tasks")
+    .send({ title: "Validate updates" });
+  const id = created.body.data._id;
+
+  const invalidCompleted = await request(app)
+    .put(`/api/tasks/${id}`)
+    .send({ completed: "true" });
+  const emptyUpdate = await request(app)
+    .put(`/api/tasks/${id}`)
+    .send({});
+
+  assert.equal(invalidCompleted.status, 400);
+  assert.equal(emptyUpdate.status, 400);
+});
 test("DELETE /api/tasks/:id removes an existing task", async () => {
   const created = await request(app)
     .post("/api/tasks")

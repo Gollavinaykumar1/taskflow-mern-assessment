@@ -177,37 +177,13 @@ The application workflows have also been manually exercised: create, edit, delet
 
 ![TaskFlow Dashboard](Screenshot%202026-12-18%20002138.png)
 
-## AI-assisted development (Code0)
+## AI-assisted development and Code0 evidence
 
-The Frigga Cloud assessment required use of the Code0 VS Code extension and documentation of 3–5 development activities. Code0 was used to understand and review the existing TaskFlow codebase. The activities below were analysis/review sessions: Code0 provided explanations and recommendations, and it was not asked to modify the project files during these sessions.
+This repository contains project documentation and code changes, but the available repository history does not establish that the Code0 VS Code extension was used. Therefore, no Code0 prompts, responses, or sessions are claimed here.
 
-### Activity 1 – Understand the project architecture
+A project-specific worksheet is available at [`docs/CODE0_EXECUTION_WORKSHEET.md`](docs/CODE0_EXECUTION_WORKSHEET.md). It contains suggested tasks to carry out in Code0; those tasks are plans, not completed evidence. Record only prompts actually entered, responses actually received, changes actually accepted, and checks actually run.
 
-- **Prompt/task:** Asked Code0 to explain the MERN architecture, React frontend, Express routes, MongoDB model, and request/data flow without changing files.
-- **How Code0 helped:** Explained the route → controller → Mongoose model → MongoDB flow and how the React frontend sends requests and refreshes task data.
-- **Independent verification:** Compared the explanation with the existing `client/src` service and UI files, Express routes, controller, Task model, and server setup.
-- **Outcome:** Improved understanding of how a task moves from the React interface through the API into MongoDB.
-
-### Activity 2 – Backend code quality review
-
-- **Prompt/task:** Asked Code0 to review backend maintainability, validation, error handling, and API practices without changing files.
-- **How Code0 helped:** Identified potential improvements including allowlisting update fields, validating IDs and update payloads, consistent HTTP status codes, safer public error messages, and centralized error handling.
-- **Independent verification:** Compared the suggestions with the existing task controller, model, routes, and error middleware.
-- **Outcome:** Produced a prioritized list of backend improvements. These suggestions are review findings and should not be interpreted as changes already implemented.
-
-### Activity 3 – React frontend review
-
-- **Prompt/task:** Asked Code0 to review UI quality, component structure, state management, API integration, loading/error states, accessibility, and responsive design without modifying files.
-- **How Code0 helped:** Highlighted possible improvements to modal accessibility and keyboard behavior, mutation loading states, reusable components, centralized API handling, and the amount of logic in `App.jsx`.
-- **Independent verification:** Compared the review with the existing `App.jsx`, `App.css`, and task service implementation, and manually exercised the main task workflows.
-- **Outcome:** Identified frontend enhancements for future iterations while preserving the existing working implementation.
-
-### Activity 4 – Testing strategy review
-
-- **Prompt/task:** Asked Code0 to inspect the testing setup and recommend coverage for model validation, CRUD APIs, React workflows, search/filter behavior, and database failures.
-- **How Code0 helped:** Recommended prioritizing model validation, CRUD API integration tests, and React create/edit/delete/complete workflows; it also suggested component-level search/filter tests and optional Playwright or Cypress browser tests.
-- **Independent verification:** Checked the model tests, API routes, controllers, and GitHub Actions workflow, then added API integration tests using an in-memory MongoDB database.
-- **Outcome:** The backend suite now checks model validation and the main API workflows. Browser end-to-end tests remain a future enhancement.
+Other development notes are documented in [`docs/PROJECT_DEVELOPMENT_NOTES.md`](docs/PROJECT_DEVELOPMENT_NOTES.md).
 
 ## Current limitations
 
