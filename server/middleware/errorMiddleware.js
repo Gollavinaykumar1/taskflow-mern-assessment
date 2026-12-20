@@ -6,17 +6,31 @@ export const notFound = (req, res) => {
 };
 
 export const errorHandler = (error, req, res, next) => {
-  console.error(error);
+  if (error.type === "entity.parse.failed" || error instanceof SyntaxError) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid JSON in request body."
+    });
+  }
 
   if (error.name === "ValidationError") {
     return res.status(400).json({ success: false, message: error.message });
   }
+
   if (error.name === "CastError") {
     return res.status(400).json({ success: false, message: "Invalid task identifier." });
   }
 
-  res.status(error.status || 500).json({
+  const statusCode = Number.isInteger(error.status) && error.status >= 400 && error.status < 500
+    ? error.status
+    : 500;
+
+  if (statusCode === 500) {
+    console.error(error);
+  }
+
+  res.status(statusCode).json({
     success: false,
-    message: error.status ? error.message : "Internal server error."
+    message: statusCode === 500 ? "Internal server error." : error.message
   });
 };
