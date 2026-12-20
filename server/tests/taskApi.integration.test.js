@@ -55,6 +55,17 @@ test("POST /api/tasks validates the title and creates a task", async () => {
   assert.equal(response.body.data.completed, false);
 });
 
+test("malformed JSON returns a client error instead of an internal server error", async () => {
+  const response = await request(app)
+    .post("/api/tasks")
+    .set("Content-Type", "application/json")
+    .send('{"title":');
+
+  assert.equal(response.status, 400);
+  assert.equal(response.body.success, false);
+  assert.equal(response.body.message, "Invalid JSON in request body.");
+});
+
 test("PUT /api/tasks/:id updates task fields and completion status", async () => {
   const created = await request(app)
     .post("/api/tasks")
